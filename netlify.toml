@@ -1,0 +1,33 @@
+# A course portal in the owner's own Netlify account. Plain files, nothing to build.
+[build]
+  publish = "public"
+
+[template.environment]
+  ADMIN_PASSWORD = "Choose a password for your owner page. You will use it to log in."
+  SITE_NAME = "The name of your site. You can change it later."
+  SITE_LINE = "One line about it. You can change it later."
+  SITE_LOOK = "studio, forest or berry. You can change it later."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/c/*"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/signin"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/owner"
+  to = "/owner.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
